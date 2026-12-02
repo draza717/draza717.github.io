@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knight Fill – Portfolio</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#161a2b;--muted:#5b6178;--accent:#4f46e5;--line:#e3e6f0;--code:#0f172a;--codet:#e2e8f0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#171a2e;--text:#eceefb;--muted:#a3a9c6;--accent:#8b8cf8;--line:#2a2e4a;--code:#0a0c18;--codet:#dbe2f3}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#171a2e;--text:#eceefb;--muted:#a3a9c6;--accent:#8b8cf8;--line:#2a2e4a;--code:#0a0c18;--codet:#dbe2f3}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+header{padding:40px 0 24px}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 6px}
+.role{color:var(--accent);font-weight:600;margin:0 0 12px}
+.lead{color:var(--muted);max-width:640px;margin:0}
+h2{margin:44px 0 16px;font-size:1.4rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h3{margin:0 0 4px;font-size:1.2rem}
+.kind{color:var(--accent);font-size:.85rem;font-weight:600;margin:0 0 10px}
+.card p{margin:8px 0;color:var(--muted)}
+.card ul{margin:8px 0 14px;padding-left:20px;color:var(--muted)}
+pre{background:var(--code);color:var(--codet);border-radius:12px;padding:14px;overflow-x:auto;font-size:.8rem;line-height:1.5;margin:12px 0 0}
+.chart{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;padding:10px}
+.chart svg{width:100%;height:auto;display:block}
+.note{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+.btn[hidden]{display:none}
+.btn{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:.9rem}
+footer{margin-top:40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Knight Fill</h1>
+<p class="role">Python Developer · Web Developer · Data Analyst</p>
+<p class="lead">Computer Science undergraduate who builds clean Python tools, responsive websites and clear data reports, and keeps projects organised from brief to delivery.</p>
+</header>
+
+<h2>Skills</h2>
+<ul class="tags">
+<li>Python</li><li>Pandas</li><li>Matplotlib</li><li>HTML &amp; CSS</li><li>JavaScript</li><li>SQL</li><li>Excel</li><li>Git &amp; GitHub</li><li>Project management</li>
+</ul>
+
+<h2>Projects</h2>
+
+<article class="card">
+<h3>Campus Pulse</h3>
+<p class="kind">Python · Data Analysis</p>
+<p>Student performance analysis that cleans a raw dataset and shows how study habits relate to exam scores.</p>
+<ul>
+<li>Cleans missing values and duplicates with Pandas</li>
+<li>Groups students by weekly study hours and compares average scores</li>
+<li>Exports a ready-to-share chart for reports</li>
+</ul>
+<div class="chart">
+<svg viewBox="0 0 400 190" role="img" aria-label="Sample bar chart: average score by weekly study hours">
+<g stroke="var(--line)"><line x1="40" y1="150" x2="390" y2="150"/><line x1="40" y1="100" x2="390" y2="100"/><line x1="40" y1="50" x2="390" y2="50"/></g>
+<g fill="var(--accent)"><rect x="70" y="105" width="55" height="45" rx="4"/><rect x="150" y="80" width="55" height="70" rx="4"/><rect x="230" y="58" width="55" height="92" rx="4"/><rect x="310" y="40" width="55" height="110" rx="4"/></g>
+<g fill="var(--muted)" font-size="12" text-anchor="middle"><text x="97" y="170">0–5 h</text><text x="177" y="170">6–10 h</text><text x="257" y="170">11–15 h</text><text x="337" y="170">16+ h</text></g>
+<text x="40" y="18" fill="var(--text)" font-size="13" font-weight="600">Average score by weekly study hours</text>
+</svg>
+<p class="note">Illustrative sample data. Replace with your own dataset’s output.</p>
+</div>
+<pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("students.csv").dropna().drop_duplicates()
+df["band"] = pd.cut(df["study_hours"], [0, 5, 10, 15, 40],
+                    labels=["0-5", "6-10", "11-15", "16+"])
+df.groupby("band")["score"].mean().plot(kind="bar")
+plt.title("Average score by weekly study hours")
+plt.savefig("scores_by_hours.png")</code></pre>
+</article>
+
+<article class="card">
+<h3>TaskNest</h3>
+<p class="kind">HTML · CSS · JavaScript · Web Development</p>
+<p>A responsive landing page and simple to-do web app for a productivity product, built mobile-first.</p>
+<ul>
+<li>Mobile-first layout with CSS Grid and Flexbox</li>
+<li>Add, complete and delete tasks with vanilla JavaScript</li>
+<li>Light and dark mode that follows the device setting</li>
+</ul>
+<pre><code>const list = document.querySelector("#tasks");
+document.querySelector("#add").addEventListener("click", () => {
+  const input = document.querySelector("#new-task");
+  if (!input.value.trim()) return;
+  const li = document.createElement("li");
+  li.textContent = input.value.trim();
+  li.onclick = () => li.classList.toggle("done");
+  list.append(li);
+  input.value = "";
+});</code></pre>
+<a class="btn gh" data-repo="tasknest" href="#" hidden>View on GitHub</a>
+</article>
+
+<article class="card">
+<h3>AutoSorter</h3>
+<p class="kind">Python · Automation</p>
+<p>A script that tidies a cluttered Downloads folder by sorting files into Images, Docs, Code and Other, saving manual cleanup time.</p>
+<ul>
+<li>Sorts files by extension in one run</li>
+<li>Creates folders automatically when needed</li>
+<li>Easy to extend with new file types</li>
+</ul>
+<pre><code>from pathlib import Path
+import shutil
+
+TYPES = {"Images": {".jpg", ".png"}, "Docs": {".pdf", ".docx"}, "Code": {".py", ".js"}}
+
+for f in (Path.home() / "Downloads").iterdir():
+    if f.is_file():
+        folder = next((k for k, v in TYPES.items() if f.suffix.lower() in v), "Other")
+        dest = f.parent / folder
+        dest.mkdir(exist_ok=True)
+        shutil.move(str(f), dest / f.name)</code></pre>
+<a class="btn gh" data-repo="autosorter" href="#" hidden>View on GitHub</a>
+</article>
+
+<h2>How I Manage Projects</h2>
+<div class="steps">
+<div><b>1. Understand</b><span>Clarify goals, scope and deadline before starting.</span></div>
+<div><b>2. Plan</b><span>Break work into milestones with clear delivery dates.</span></div>
+<div><b>3. Build</b><span>Share regular progress updates and take feedback early.</span></div>
+<div><b>4. Deliver</b><span>Test, document and hand over clean, working results.</span></div>
+</div>
+
+<footer>
+<h2>Let’s Work Together</h2>
+<p id="contact">Available for freelance projects.</p>
+</footer>
+</div>
+<script>
+/* EDIT THESE 2 LINES, then the buttons and contact line appear automatically */
+var GITHUB_USERNAME = "draza717";      /* e.g. "knightfill" */
+var EMAIL = "";                /* e.g. "you@example.com" */
+if (GITHUB_USERNAME) {
+  document.querySelectorAll(".gh").forEach(function (a) {
+    a.href = "https://github.com/" + GITHUB_USERNAME + "/" + a.dataset.repo;
+    a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+  });
+}
+var c = document.getElementById("contact");
+var parts = [];
+if (GITHUB_USERNAME) parts.push('GitHub: <a href="https://github.com/' + GITHUB_USERNAME + '">github.com/' + GITHUB_USERNAME + '</a>');
+if (EMAIL) parts.push('Email: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>');
+parts.push("Available for freelance projects.");
+c.innerHTML = parts.join(" · ");
+</script>
+</body>
+</html>
